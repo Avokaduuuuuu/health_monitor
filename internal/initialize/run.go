@@ -1,0 +1,14 @@
+package initialize
+
+import (
+	"fmt"
+
+	"github.com/Avokaduuuuuu/health_monitor/global"
+)
+
+func Run() {
+	LoadConfig()
+
+	r := InitRouter()
+	r.Run(fmt.Sprintf(":%d", global.Config.Server.Port))
+}
