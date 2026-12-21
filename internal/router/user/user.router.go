@@ -1,0 +1,23 @@
+package user
+
+import (
+	"github.com/Avokaduuuuuu/health_monitor/global"
+	"github.com/Avokaduuuuuu/health_monitor/internal/controller"
+	"github.com/Avokaduuuuuu/health_monitor/internal/repo"
+	"github.com/Avokaduuuuuu/health_monitor/internal/service"
+	"github.com/gin-gonic/gin"
+)
+
+type UserRouter struct{}
+
+func (ur *UserRouter) InitUserRouter(Router *gin.RouterGroup) {
+	userRepo := repo.NewUserRepository(global.Mdb)
+	userService := service.NewUserService(userRepo)
+	userController := controller.NewUserController(userService)
+
+	v1 := Router.Group("/users")
+
+	{
+		v1.GET("/", userController.GetAll)
+	}
+}

@@ -12,6 +12,7 @@ func InitRouter() *gin.Engine {
 	mainGroup := r.Group(global.Config.Server.Version)
 
 	initAdminRouter(mainGroup)
+	initUserRouter(mainGroup)
 
 	return r
 }
@@ -32,4 +33,10 @@ func initAdminRouter(mainGroup *gin.RouterGroup) {
 	{
 		adminRouterGroup.InitAdminRouter(mainGroup)
 	}
+}
+
+func initUserRouter(mainGroup *gin.RouterGroup) {
+	userRouter := router.GetRouterGroup().User
+
+	userRouter.InitUserRouter(mainGroup)
 }
