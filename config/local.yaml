@@ -2,3 +2,13 @@ server:
   port: 8080
   environment: dev
   version: /v1
+
+datasource:
+  host: localhost
+  port: 3306
+  username: root
+  password: root
+  name: uptime_monitor
+  maxIdleConns: 10
+  maxOpenConns: 100
+  connMaxLifeTime: 3600

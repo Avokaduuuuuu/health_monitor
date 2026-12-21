@@ -2,13 +2,16 @@ package initialize
 
 import (
 	"github.com/Avokaduuuuuu/health_monitor/global"
+	"github.com/Avokaduuuuuu/health_monitor/internal/router"
 	"github.com/gin-gonic/gin"
 )
 
 func InitRouter() *gin.Engine {
 	r := configGinEngine()
 
-	// mainGroup := r.Group(global.Config.Server.Version)
+	mainGroup := r.Group(global.Config.Server.Version)
+
+	initAdminRouter(mainGroup)
 
 	return r
 }
@@ -21,5 +24,12 @@ func configGinEngine() *gin.Engine {
 	} else {
 		gin.SetMode(gin.ReleaseMode)
 		return gin.New()
+	}
+}
+
+func initAdminRouter(mainGroup *gin.RouterGroup) {
+	adminRouterGroup := router.GetRouterGroup().Admin
+	{
+		adminRouterGroup.InitAdminRouter(mainGroup)
 	}
 }

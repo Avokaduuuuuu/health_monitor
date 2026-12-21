@@ -9,6 +9,8 @@ import (
 func Run() {
 	LoadConfig()
 
+	InitMysql()
+
 	r := InitRouter()
 	r.Run(fmt.Sprintf(":%d", global.Config.Server.Port))
 }
