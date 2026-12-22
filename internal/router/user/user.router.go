@@ -19,5 +19,6 @@ func (ur *UserRouter) InitUserRouter(Router *gin.RouterGroup) {
 
 	{
 		v1.GET("/", userController.GetAll)
+		v1.POST("/login", userController.Login)
 	}
 }

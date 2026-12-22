@@ -23,7 +23,7 @@ type ErrorResponse struct {
 
 func Success(c *gin.Context, data interface{}) {
 	c.JSON(http.StatusOK, SuccessResponse{
-		Code:    400,
+		Code:    200,
 		Message: "OK",
 		Data:    data,
 	})

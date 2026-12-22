@@ -7,6 +7,7 @@ import (
 
 type IUserRepository interface {
 	GetAll() ([]model.User, error)
+	GetByEmail(email string) (*model.User, error)
 }
 
 type userRepository struct {
@@ -21,6 +22,16 @@ func (u *userRepository) GetAll() ([]model.User, error) {
 	}
 
 	return users, nil
+}
+
+func (u *userRepository) GetByEmail(email string) (*model.User, error) {
+	user := model.User{}
+
+	if err := u.db.First(&user, "email = ?", email).Error; err != nil {
+		return nil, err
+	}
+
+	return &user, nil
 }
 
 func NewUserRepository(db *gorm.DB) IUserRepository {

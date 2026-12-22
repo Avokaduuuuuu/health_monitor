@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"github.com/Avokaduuuuuu/health_monitor/internal/model/dto/req"
 	"github.com/Avokaduuuuuu/health_monitor/internal/service"
 	"github.com/Avokaduuuuuu/health_monitor/pkg/response"
 	"github.com/gin-gonic/gin"
@@ -27,4 +28,21 @@ func (uc *UserController) GetAll(c *gin.Context) {
 	}
 
 	response.Success(c, users)
+}
+
+func (uc *UserController) Login(c *gin.Context) {
+	var req req.LoginRequest
+
+	if err := c.ShouldBindBodyWithJSON(&req); err != nil {
+		c.Error(err)
+		return
+	}
+	authResp, err := uc.userService.Login(req)
+
+	if err != nil {
+		c.Error(err)
+		return
+	}
+
+	response.Success(c, authResp)
 }
