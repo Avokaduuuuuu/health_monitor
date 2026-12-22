@@ -10,6 +10,7 @@ import (
 func InitRouter() *gin.Engine {
 	r := configGinEngine()
 
+	initMiddleware(r)
 	mainGroup := r.Group(global.Config.Server.Version)
 
 	initAdminRouter(mainGroup)

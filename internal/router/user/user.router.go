@@ -3,6 +3,7 @@ package user
 import (
 	"github.com/Avokaduuuuuu/health_monitor/global"
 	"github.com/Avokaduuuuuu/health_monitor/internal/controller"
+	"github.com/Avokaduuuuuu/health_monitor/internal/middleware"
 	"github.com/Avokaduuuuuu/health_monitor/internal/repo"
 	"github.com/Avokaduuuuuu/health_monitor/internal/service"
 	"github.com/gin-gonic/gin"
@@ -18,7 +19,13 @@ func (ur *UserRouter) InitUserRouter(Router *gin.RouterGroup) {
 	v1 := Router.Group("/users")
 
 	{
-		v1.GET("/", userController.GetAll)
 		v1.POST("/login", userController.Login)
+
+		protected := v1.Group("/")
+		protected.Use(middleware.AuthMiddleware())
+		{
+			protected.GET("/", userController.GetAll)
+		}
+
 	}
 }
