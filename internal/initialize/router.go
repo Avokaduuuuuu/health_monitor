@@ -2,6 +2,7 @@ package initialize
 
 import (
 	"github.com/Avokaduuuuuu/health_monitor/global"
+	"github.com/Avokaduuuuuu/health_monitor/internal/middleware"
 	"github.com/Avokaduuuuuu/health_monitor/internal/router"
 	"github.com/gin-gonic/gin"
 )
@@ -26,6 +27,10 @@ func configGinEngine() *gin.Engine {
 		gin.SetMode(gin.ReleaseMode)
 		return gin.New()
 	}
+}
+
+func initMiddleware(r *gin.Engine) {
+	r.Use(middleware.ExceptionMiddleware())
 }
 
 func initAdminRouter(mainGroup *gin.RouterGroup) {
