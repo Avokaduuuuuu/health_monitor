@@ -46,3 +46,16 @@ func (uc *UserController) Login(c *gin.Context) {
 
 	response.Success(c, authResp)
 }
+
+func (uc *UserController) Register(c *gin.Context) {
+	var req req.RegisterRequest
+
+	if err := c.ShouldBindBodyWithJSON(&req); err != nil {
+		c.Error(err)
+		return
+	}
+
+	uc.userService.Register(req)
+
+	response.NoContent(c)
+}

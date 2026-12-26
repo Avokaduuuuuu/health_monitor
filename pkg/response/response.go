@@ -29,6 +29,10 @@ func Success(c *gin.Context, data interface{}) {
 	})
 }
 
+func NoContent(c *gin.Context) {
+	c.Status(http.StatusNoContent)
+}
+
 func Error(c *gin.Context, httpCode int, message string, detail string, resolution string) {
 	c.JSON(httpCode, ErrorResponse{
 		Code:    httpCode,

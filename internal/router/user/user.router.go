@@ -20,6 +20,7 @@ func (ur *UserRouter) InitUserRouter(Router *gin.RouterGroup) {
 
 	{
 		v1.POST("/login", userController.Login)
+		v1.POST("/register", userController.Register)
 
 		protected := v1.Group("/")
 		protected.Use(middleware.AuthMiddleware())
