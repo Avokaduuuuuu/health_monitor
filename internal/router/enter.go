@@ -4,12 +4,14 @@ import (
 	"sync"
 
 	"github.com/Avokaduuuuuu/health_monitor/internal/router/admin"
+	"github.com/Avokaduuuuuu/health_monitor/internal/router/monitor"
 	"github.com/Avokaduuuuuu/health_monitor/internal/router/user"
 )
 
 type RouterGroup struct {
-	Admin admin.AdminRouter
-	User  user.UserRouter
+	Admin   admin.AdminRouter
+	User    user.UserRouter
+	Monitor monitor.MonitorRouter
 }
 
 var (

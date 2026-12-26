@@ -12,6 +12,8 @@ type User struct {
 	Password  string `gorm:"column:password_hash;size:255;not null"`
 	CreatedAt time.Time
 	UpdatedAt time.Time
+
+	Monitors []Monitor `gorm:"foreignKey:UserId"`
 }
 
 func (u *User) TableName() string {

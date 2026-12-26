@@ -10,6 +10,7 @@ import (
 type IUserRepository interface {
 	GetAll() ([]model.User, error)
 	GetByEmail(email string) (*model.User, error)
+	GetById(id uint64) (*model.User, error)
 	IsExist(email string) (bool, error)
 	Register(user *model.User)
 }
@@ -26,6 +27,16 @@ func (u *userRepository) GetAll() ([]model.User, error) {
 	}
 
 	return users, nil
+}
+
+func (u *userRepository) GetById(id uint64) (*model.User, error) {
+	user := model.User{}
+
+	if err := u.db.First(&user, "id = ?", id).Error; err != nil {
+		return nil, err
+	}
+
+	return &user, nil
 }
 
 func (u *userRepository) GetByEmail(email string) (*model.User, error) {

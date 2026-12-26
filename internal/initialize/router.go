@@ -15,6 +15,7 @@ func InitRouter() *gin.Engine {
 
 	initAdminRouter(mainGroup)
 	initUserRouter(mainGroup)
+	initMonitorRouter(mainGroup)
 
 	return r
 }
@@ -45,4 +46,10 @@ func initUserRouter(mainGroup *gin.RouterGroup) {
 	userRouter := router.GetRouterGroup().User
 
 	userRouter.InitUserRouter(mainGroup)
+}
+
+func initMonitorRouter(mainGroup *gin.RouterGroup) {
+	monitorRouter := router.GetRouterGroup().Monitor
+
+	monitorRouter.InitMonitorRouter(mainGroup)
 }
