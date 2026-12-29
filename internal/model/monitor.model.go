@@ -1,6 +1,10 @@
 package model
 
-import "time"
+import (
+	"time"
+
+	"github.com/Avokaduuuuuu/health_monitor/internal/model/dto/resp"
+)
 
 type Monitor struct {
 	ID              uint      `gorm:"primaryKey"`
@@ -18,4 +22,19 @@ type Monitor struct {
 
 func (m *Monitor) TableName() string {
 	return "monitors"
+}
+
+func (m *Monitor) ToResponse() *resp.MonitorResponse {
+	return &resp.MonitorResponse{
+		ID:               m.ID,
+		Name:             m.Name,
+		URL:              m.URL,
+		Method:           m.Method,
+		IntervaalSeconds: m.IntervalSeconds,
+		TimeoutSeconds:   m.TimeoutSeconds,
+		IsActive:         m.IsActive,
+		NextCheckAt:      m.NextCheckAt,
+		CreatedAt:        m.CreatedAt,
+		UpdatedAt:        m.UpdatedAt,
+	}
 }

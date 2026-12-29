@@ -21,11 +21,18 @@ func (u *User) TableName() string {
 }
 
 func (u *User) ToResponse() *resp.UserResponse {
+	monitorsResp := make([]resp.MonitorResponse, len(u.Monitors))
+
+	for i, monitor := range u.Monitors {
+		monitorsResp[i] = *monitor.ToResponse()
+	}
+
 	return &resp.UserResponse{
 		ID:        u.ID,
 		Email:     u.Email,
 		Password:  u.Password,
 		CreatedAt: u.CreatedAt,
 		UpdatedAt: u.UpdatedAt,
+		Monitors:  monitorsResp,
 	}
 }

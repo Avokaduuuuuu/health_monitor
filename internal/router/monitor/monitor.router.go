@@ -25,7 +25,7 @@ func (mr *MonitorRouter) InitMonitorRouter(Router *gin.RouterGroup) {
 		protected.Use(middleware.AuthMiddleware())
 
 		{
-			protected.POST("/:id", monitorController.Create)
+			protected.POST("/", monitorController.Create)
 		}
 	}
 }

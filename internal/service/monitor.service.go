@@ -10,7 +10,7 @@ import (
 )
 
 type IMonitorService interface {
-	Create(req req.CreateMonitorRequest, userId uint64) error
+	Create(req req.CreateMonitorRequest, userId uint) error
 }
 
 type monitorService struct {
@@ -18,7 +18,7 @@ type monitorService struct {
 	userRepo    repo.IUserRepository
 }
 
-func (ms *monitorService) Create(req req.CreateMonitorRequest, userId uint64) error {
+func (ms *monitorService) Create(req req.CreateMonitorRequest, userId uint) error {
 	user, err := ms.userRepo.GetById(userId)
 
 	if err != nil {

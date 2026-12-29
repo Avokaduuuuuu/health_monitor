@@ -18,6 +18,7 @@ type IUserService interface {
 	GetAll() ([]resp.UserResponse, error)
 	Login(req req.LoginRequest) (*resp.AuthResponse, error)
 	Register(req req.RegisterRequest) error
+	Info(userId uint) (*resp.UserResponse, error)
 }
 
 type userService struct {
@@ -95,6 +96,16 @@ func (u *userService) Register(req req.RegisterRequest) error {
 	u.userRepo.Register(&newUser)
 
 	return nil
+}
+
+func (u *userService) Info(userId uint) (*resp.UserResponse, error) {
+	user, err := u.userRepo.GetById(userId)
+
+	if err != nil && errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, exception.NotFound(404, "User not found")
+	}
+
+	return user.ToResponse(), nil
 }
 
 func NewUserService(

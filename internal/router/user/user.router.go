@@ -26,6 +26,7 @@ func (ur *UserRouter) InitUserRouter(Router *gin.RouterGroup) {
 		protected.Use(middleware.AuthMiddleware())
 		{
 			protected.GET("/", userController.GetAll)
+			protected.GET("/me", userController.Info)
 		}
 
 	}

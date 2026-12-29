@@ -1,11 +1,9 @@
 package controller
 
 import (
-	"strconv"
-
-	"github.com/Avokaduuuuuu/health_monitor/internal/exception"
 	"github.com/Avokaduuuuuu/health_monitor/internal/model/dto/req"
 	"github.com/Avokaduuuuuu/health_monitor/internal/service"
+	"github.com/Avokaduuuuuu/health_monitor/pkg/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -24,12 +22,11 @@ func NewMonitorController(
 func (mc *MonitorContorller) Create(c *gin.Context) {
 	var req req.CreateMonitorRequest
 
-	userIdStr := c.Param("id")
-
-	userId, err := strconv.ParseUint(userIdStr, 10, 64)
+	userId, err := utils.GetUserId(c)
 
 	if err != nil {
-		c.Error(exception.BadRequest(400, "Invalid user id"))
+		c.Error(err)
+		return
 	}
 
 	if err := c.ShouldBindBodyWithJSON(&req); err != nil {

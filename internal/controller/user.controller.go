@@ -4,6 +4,7 @@ import (
 	"github.com/Avokaduuuuuu/health_monitor/internal/model/dto/req"
 	"github.com/Avokaduuuuuu/health_monitor/internal/service"
 	"github.com/Avokaduuuuuu/health_monitor/pkg/response"
+	"github.com/Avokaduuuuuu/health_monitor/pkg/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -58,4 +59,22 @@ func (uc *UserController) Register(c *gin.Context) {
 	uc.userService.Register(req)
 
 	response.NoContent(c)
+}
+
+func (uc *UserController) Info(c *gin.Context) {
+	userId, err := utils.GetUserId(c)
+
+	if err != nil {
+		c.Error(err)
+		return
+	}
+
+	user, err := uc.userService.Info(userId)
+
+	if err != nil {
+		c.Error(err)
+		return
+	}
+
+	response.Success(c, user)
 }
