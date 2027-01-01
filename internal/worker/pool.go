@@ -51,3 +51,7 @@ func (p *WorkerPool) runWorker(ctx context.Context, id int) {
 		}
 	}
 }
+
+func (p *WorkerPool) Wait() {
+	p.wg.Wait()
+}

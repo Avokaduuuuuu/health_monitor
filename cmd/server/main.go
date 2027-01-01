@@ -19,15 +19,24 @@ func main() {
 
 	jobs := make(chan model.Monitor, 100)
 	monitorRepo := repo.NewMonitorRepository(global.Mdb)
+	checkResultRepo := repo.NewCheckResultRepository(global.Mdb)
+
 	scheduler := worker.NewScheduler(monitorRepo, 5*time.Second, 50, jobs)
+	checker := worker.NewChecker()
 
 	workerPool := worker.NewWorkerPool(10, jobs, func(ctx context.Context, m model.Monitor) {
-		log.Printf("[Handler] would ping %s (%s)", m.URL, m.Method)
+		result := checker.Check(ctx, m)
+
+		if err := checkResultRepo.Create(&result); err != nil {
+			log.Printf("[Logger] failed to save check result for monitor %d: %v", m.ID, err)
+		}
+		log.Printf("[Result] Monitor=%d StatusCode=%d IsUp=%v", result.MonitorId, result.StatusCode, result.IsUp)
 	})
 
 	workerPool.Start(ctx)
 	go scheduler.Start(ctx)
 
+	defer workerPool.Wait()
 	defer cancel()
 	initialize.Run()
 }
