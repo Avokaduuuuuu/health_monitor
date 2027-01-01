@@ -14,8 +14,9 @@ type MonitorRouter struct{}
 func (mr *MonitorRouter) InitMonitorRouter(Router *gin.RouterGroup) {
 	monitorRepo := repo.NewMonitorRepository(global.Mdb)
 	userRepo := repo.NewUserRepository(global.Mdb)
+	checkResultRepo := repo.NewCheckResultRepository(global.Mdb)
 
-	monitorService := service.NewMonitorService(monitorRepo, userRepo)
+	monitorService := service.NewMonitorService(monitorRepo, userRepo, checkResultRepo)
 	monitorController := controller.NewMonitorController(monitorService)
 
 	v1 := Router.Group("/monitors")
@@ -26,6 +27,7 @@ func (mr *MonitorRouter) InitMonitorRouter(Router *gin.RouterGroup) {
 
 		{
 			protected.POST("/", monitorController.Create)
+			protected.GET("/:id/results", monitorController.GetResults)
 		}
 	}
 }

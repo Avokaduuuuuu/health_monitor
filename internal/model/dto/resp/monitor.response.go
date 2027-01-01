@@ -13,4 +13,6 @@ type MonitorResponse struct {
 	NextCheckAt      time.Time `json:"nextCheckAt"`
 	CreatedAt        time.Time `json:"createdAt"`
 	UpdatedAt        time.Time `json:"updatedAt"`
+
+	Results []CheckResultResponse `json:"checkResults"`
 }

@@ -7,6 +7,7 @@ import (
 
 type ICheckResultRepository interface {
 	Create(result *model.CheckResult) error
+	GetByMonitorId(monitorId uint, limit int) ([]model.CheckResult, error)
 }
 
 type checkResultRepository struct {
@@ -15,6 +16,21 @@ type checkResultRepository struct {
 
 func (crr *checkResultRepository) Create(result *model.CheckResult) error {
 	return crr.db.Create(result).Error
+}
+
+func (crr *checkResultRepository) GetByMonitorId(monitorId uint, limit int) ([]model.CheckResult, error) {
+	var results []model.CheckResult
+	err := crr.db.
+		Where("monitor_id = ?", monitorId).
+		Order("checked_at DESC").
+		Limit(limit).
+		Find(&results).Error
+
+	if err != nil {
+		return nil, err
+	}
+
+	return results, nil
 }
 
 func NewCheckResultRepository(
