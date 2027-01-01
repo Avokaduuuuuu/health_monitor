@@ -1,3 +1,5 @@
 .env
 
 vendor/
+
+web/node_modules
