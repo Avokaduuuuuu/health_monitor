@@ -17,19 +17,17 @@ func main() {
 
 	ctx, cancel := context.WithCancel(context.Background())
 
-	defer cancel()
-
 	jobs := make(chan model.Monitor, 100)
 	monitorRepo := repo.NewMonitorRepository(global.Mdb)
 	scheduler := worker.NewScheduler(monitorRepo, 5*time.Second, 50, jobs)
 
+	workerPool := worker.NewWorkerPool(10, jobs, func(ctx context.Context, m model.Monitor) {
+		log.Printf("[Handler] would ping %s (%s)", m.URL, m.Method)
+	})
+
+	workerPool.Start(ctx)
 	go scheduler.Start(ctx)
 
-	go func() {
-		for m := range jobs {
-			log.Printf("[test consumer] picked up monitor id=%d url=%s", m.ID, m.URL)
-		}
-	}()
-
+	defer cancel()
 	initialize.Run()
 }
